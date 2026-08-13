@@ -8,6 +8,7 @@
 #include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/pointing.h>
+#include <zephyr/dt-bindings/input/input-event-codes.h>
 
 / {
     combos {
@@ -29,6 +30,7 @@
         slow_mouse: slow_mouse {
             compatible = "zmk,behavior-input-two-axis";
             label = "SLOW_MOUSE";
+            #binding-cells = <1>;
             x-input-code = <INPUT_REL_X>;
             y-input-code = <INPUT_REL_Y>;
             time-to-max-speed-ms = <500>;
@@ -38,6 +40,7 @@
         fast_mouse: fast_mouse {
             compatible = "zmk,behavior-input-two-axis";
             label = "FAST_MOUSE";
+            #binding-cells = <1>;
             x-input-code = <INPUT_REL_X>;
             y-input-code = <INPUT_REL_Y>;
             time-to-max-speed-ms = <150>;
