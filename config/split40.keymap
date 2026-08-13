@@ -25,6 +25,25 @@
     };
 
     behaviors {
+        // 速度の異なるマウス移動ビヘイビア
+        slow_mouse: slow_mouse {
+            compatible = "zmk,behavior-input-two-axis";
+            label = "SLOW_MOUSE";
+            x-input-code = <INPUT_REL_X>;
+            y-input-code = <INPUT_REL_Y>;
+            time-to-max-speed-ms = <500>;
+            acceleration-exponent = <1>;
+        };
+
+        fast_mouse: fast_mouse {
+            compatible = "zmk,behavior-input-two-axis";
+            label = "FAST_MOUSE";
+            x-input-code = <INPUT_REL_X>;
+            y-input-code = <INPUT_REL_Y>;
+            time-to-max-speed-ms = <150>;
+            acceleration-exponent = <1>;
+        };
+
         hrm_r_1: hrm_r_1 {
             compatible = "zmk,behavior-hold-tap";
             label = "HRM_R_1";
@@ -108,10 +127,10 @@
 
         layer_3 {
             bindings = <
-&bt BT_SEL 2  &bt BT_CLR  &mkp MB3        &mmv MOVE_UP    &trans           &trans    &trans    &trans             &kp UP      &trans           &trans         &trans
-&bt BT_SEL 1  &mkp MB1    &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_RIGHT  &mkp MB2  &kp HOME  &kp LEFT           &kp DOWN    &kp RIGHT        &kp PAGE_UP    &trans
-&bt BT_SEL 0  &trans      &trans          &trans          &trans           &trans    &kp END   &kp C_VOLUME_DOWN  &kp C_MUTE  &kp C_VOLUME_UP  &kp PAGE_DOWN  &trans
-&trans        &trans      &trans          &trans          &trans           &trans    &trans    &trans
+&bt BT_SEL 2  &bt BT_CLR      &mkp MB3        &mmv MOVE_UP     &trans            &trans           &trans    &trans             &kp UP      &trans           &trans         &trans
+&bt BT_SEL 1  &mkp MB1        &mmv MOVE_LEFT  &mmv MOVE_DOWN   &mmv MOVE_RIGHT   &mkp MB2         &kp HOME  &kp LEFT           &kp DOWN    &kp RIGHT        &kp PAGE_UP    &trans
+&bt BT_SEL 0  &trans          &trans          &trans           &trans            &trans           &kp END   &kp C_VOLUME_DOWN  &kp C_MUTE  &kp C_VOLUME_UP  &kp PAGE_DOWN  &trans
+&trans        &slow_mouse MOVE_LEFT  &slow_mouse MOVE_RIGHT  &fast_mouse MOVE_UP  &fast_mouse MOVE_DOWN  &trans  &trans  &trans
             >;
         };
 
