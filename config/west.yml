@@ -2,29 +2,22 @@ manifest:
   remotes:
     - name: cormoran
       url-base: https://github.com/cormoran
-    - name: zmkfirmware
-      url-base: https://github.com/zmkfirmware
   projects:
     - name: zmk
       remote: cormoran
-      repo-name: zmk
       revision: main+dya
       import: app/west.yml
-    - name: zmk-feature-ble-management
+    - name: zmk-module-ble-management
       remote: cormoran
-      repo-name: zmk-feature-ble-management
       revision: main
-    - name: zmk-feature-battery-history
+    - name: zmk-module-battery-history
       remote: cormoran
-      repo-name: zmk-feature-battery-history
       revision: main
-    - name: zmk-feature-settings-rpc
+    - name: zmk-module-settings-rpc
       remote: cormoran
-      repo-name: zmk-feature-settings-rpc
       revision: main
     - name: zmk-feature-runtime-combo
       remote: cormoran
-      repo-name: zmk-feature-runtime-combo
       revision: main
       import: true
   self:
