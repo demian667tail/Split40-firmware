@@ -10,42 +10,31 @@
 #include <dt-bindings/zmk/pointing.h>
 #include <zephyr/dt-bindings/input/input-event-codes.h>
 
+&mt { flavor = "balanced"; tapping-term-ms = <200>; quick-tap-ms = <400>; require-prior-idle-ms = <150>; };
+&lt { tapping-term-ms = <200>; flavor = "balanced"; quick-tap-ms = <400>; };
+
 / {
-    combos {
-        compatible = "zmk,combos";
+    runtime_combo_defaults {
+        compatible = "cormoran,runtime-combo-defaults";
 
         fd_combo_mhen {
+            display-name = "fd_combo_mhen";
             bindings = <&kp INTERNATIONAL_5>;
             key-positions = <27 28>;
+            timeout-ms = <50>;
+            layers = <0>;
         };
 
         jk_combo_henk {
+            display-name = "jk_combo_henk";
             bindings = <&kp INTERNATIONAL_4>;
             key-positions = <31 32>;
+            timeout-ms = <50>;
+            layers = <0>;
         };
     };
 
     behaviors {
-        // 速度の異なるマウス移動ビヘイビア
-        slow_mouse: slow_mouse {
-            compatible = "zmk,behavior-input-two-axis";
-            label = "SLOW_MOUSE";
-            #binding-cells = <1>;
-            x-input-code = <INPUT_REL_X>;
-            y-input-code = <INPUT_REL_Y>;
-            time-to-max-speed-ms = <500>;
-            acceleration-exponent = <1>;
-        };
-
-        fast_mouse: fast_mouse {
-            compatible = "zmk,behavior-input-two-axis";
-            label = "FAST_MOUSE";
-            #binding-cells = <1>;
-            x-input-code = <INPUT_REL_X>;
-            y-input-code = <INPUT_REL_Y>;
-            time-to-max-speed-ms = <150>;
-            acceleration-exponent = <1>;
-        };
 
         hrm_r_1: hrm_r_1 {
             compatible = "zmk,behavior-hold-tap";
@@ -54,6 +43,7 @@
 
             #binding-cells = <2>;
             tapping-term-ms = <200>;
+            quick-tap-ms = <400>;
             flavor = "balanced";
             hold-trigger-key-positions = <1 2 3 4 5 13 14 15 16 17 25 26 27 28 29>;
             hold-trigger-on-release;
@@ -66,9 +56,36 @@
             bindings = <&kp>, <&kp>;
 
             #binding-cells = <2>;
-            tapping-term-ms = <200>;
+            tapping-term-ms = <250>;
+            quick-tap-ms = <400>;
             flavor = "balanced";
             hold-trigger-key-positions = <1 2 3 4 5 13 14 15 16 17 25 26 27 28 29>;
+            require-prior-idle-ms = <150>;
+        };
+
+        hmr_l_alt: hmr_l_alt {
+            compatible = "zmk,behavior-hold-tap";
+            label = "HMR_L_ALT";
+            bindings = <&kp>, <&kp>;
+            #binding-cells = <2>;
+            tapping-term-ms = <250>;
+            quick-tap-ms = <400>;
+            flavor = "balanced";
+            hold-trigger-on-release;
+            require-prior-idle-ms = <150>;
+            hold-trigger-key-positions = <6 7 8 9 10 18 19 20 21 22 30 31 32 33 34>;
+        };
+
+        hmr_r_alt: hmr_r_alt {
+            compatible = "zmk,behavior-hold-tap";
+            label = "HMR_R_ALT";
+            bindings = <&kp>, <&kp>;
+            #binding-cells = <2>;
+            tapping-term-ms = <250>;
+            quick-tap-ms = <400>;
+            flavor = "balanced";
+            hold-trigger-key-positions = <1 2 3 4 5 13 14 15 16 17 25 26 27 28 29>;
+            hold-trigger-on-release;
             require-prior-idle-ms = <150>;
         };
 
@@ -79,6 +96,7 @@
 
             #binding-cells = <2>;
             tapping-term-ms = <200>;
+            quick-tap-ms = <400>;
             flavor = "balanced";
             hold-trigger-on-release;
             require-prior-idle-ms = <150>;
@@ -91,7 +109,8 @@
             bindings = <&kp>, <&kp>;
 
             #binding-cells = <2>;
-            tapping-term-ms = <200>;
+            tapping-term-ms = <250>;
+            quick-tap-ms = <400>;
             flavor = "balanced";
             require-prior-idle-ms = <150>;
             hold-trigger-key-positions = <6 7 8 9 10 18 19 20 21 22 30 31 32 33 34>;
@@ -103,37 +122,37 @@
 
         default_layer {
             bindings = <
-&kp ESC           &mt ESC Q                &kp W                &kp E                    &kp R                  &kp T        &kp Y  &kp U                   &kp I                     &kp O                 &kp P                         &kp BACKSPACE
-&kp LEFT_CONTROL  &hmr_l_2 LEFT_COMMAND A  &hmr_l_1 LEFT_ALT S  &hmr_l_1 LEFT_CONTROL D  &hmr_l_1 LEFT_SHIFT F  &kp G        &kp H  &hrm_r_1 RIGHT_SHIFT J  &hrm_r_1 RIGHT_CONTROL K  &hrm_r_1 RIGHT_ALT L  &hmr_r_2 RIGHT_COMMAND MINUS  &kp RET
-&kp LEFT_SHIFT    &kp Z                    &kp X                &kp C                    &kp V                  &kp B        &kp N  &kp M                   &kp COMMA                 &kp PERIOD            &kp BACKSLASH                 &caps_word
+            &kp ESC           &kp Q                &kp W                &kp E                    &kp R                    &kp T         &kp Y        &kp U                    &kp I                    &kp O                    &kp P                    &kp BACKSPACE
+&kp LEFT_CONTROL  &hmr_l_2 LEFT_COMMAND A  &hmr_l_alt LEFT_ALT S  &hmr_l_1 LEFT_CONTROL D  &hmr_l_1 LEFT_SHIFT F  &kp G        &kp H  &hrm_r_1 RIGHT_SHIFT J  &hrm_r_1 RIGHT_CONTROL K  &hmr_r_alt RIGHT_ALT L  &hmr_r_2 RIGHT_COMMAND MINUS  &kp RET
+            &kp LEFT_SHIFT    &kp Z                    &kp X                &kp C                    &kp V                    &kp B         &kp N        &kp M                    &kp COMMA                &kp SQT                  &kp FSLH                 &caps_word
 &none             &none                    &lt 2 BACKSPACE      &lt 2 SPACE              &lt 1 TAB              &lt 1 ENTER  &none  &none
             >;
         };
 
         layer_1 {
             bindings = <
-&kp ESCAPE  &kp LS(N1)  &kp LS(N2)    &kp LS(N3)   &kp LS(N4)  &kp LS(N5)  &kp RS(N6)     &kp LS(N7)      &kp LS(N8)       &kp LS(N9)           &none          &trans
+&kp ESCAPE  &kp LS(N1)  &kp LS(N2)    &kp LS(N3)   &kp LS(N4)  &kp LS(N5)  &kp LS(N6)     &kp LS(N7)      &kp LS(N8)       &kp LS(N9)           &none          &trans
 &kp F1      &kp F2      &kp F3        &kp F4       &kp F5      &kp F6      &none          &kp LEFT_BRACE  &kp RIGHT_BRACE  &kp NUHS             &none          &trans
-&kp F7      &kp F8      &kp F9        &kp F10      &kp F11     &kp F12     &kp SEMICOLON  &kp APOS        &kp SLASH        &kp INTERNATIONAL_1  &kp LS(SLASH)  &trans
-&trans      &trans      &lt 3 DELETE  &lt 3 SPACE  &trans      &trans      &trans         &trans
+            &kp F7      &kp F8      &kp F9        &kp F10      &kp F11     &kp F12     &kp SEMICOLON  &kp APOS        &kp SLASH       &kp BSLH             &caps_word     &trans
+            &trans      &trans      &lt 3 DELETE  &lt 3 SPACE  &none       &none       &trans         &trans
             >;
         };
 
         layer_2 {
             bindings = <
 &trans  &kp NUMBER_1  &kp NUMBER_2   &kp NUMBER_3        &kp NUMBER_4  &kp NUMBER_5   &kp NUMBER_6  &kp NUMBER_7  &kp NUMBER_8  &kp NUMBER_9  &none  &trans
-&trans  &kp SLASH     &kp LS(APOS)   &kp MINUS           &kp LS(SEMI)  &kp LS(MINUS)  &none         &kp NUMBER_4  &kp NUMBER_5  &kp NUMBER_6  &none  &trans
-&trans  &kp EQUAL     &kp LS(EQUAL)  &kp LS(LEFT_BRACE)  &trans        &trans         &none         &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &none  &trans
-&trans  &trans        &trans         &trans              &lt 3 ESCAPE  &lt 3 N0       &none         &none
+            &trans  &kp SLASH     &kp LS(APOS)   &kp MINUS           &kp LS(SEMI)  &kp LS(MINUS)  &kp COMMA      &kp NUMBER_4  &kp NUMBER_5  &kp NUMBER_6  &none   &trans
+            &trans  &none         &kp LS(EQUAL)  &kp EQUAL           &kp LS(LEFT_BRACE)  &none    &kp DOT        &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &none   &trans
+            &trans  &trans        &none          &none               &lt 3 ESCAPE  &lt 3 N0       &none          &none
             >;
         };
 
         layer_3 {
             bindings = <
-&bt BT_SEL 2  &bt BT_CLR      &mkp MB3        &mmv MOVE_UP     &trans            &trans           &trans    &trans             &kp UP      &trans           &trans         &trans
-&bt BT_SEL 1  &mkp MB1        &mmv MOVE_LEFT  &mmv MOVE_DOWN   &mmv MOVE_RIGHT   &mkp MB2         &kp HOME  &kp LEFT           &kp DOWN    &kp RIGHT        &kp PAGE_UP    &trans
-&bt BT_SEL 0  &trans          &trans          &trans           &trans            &trans           &kp END   &kp C_VOLUME_DOWN  &kp C_MUTE  &kp C_VOLUME_UP  &kp PAGE_DOWN  &trans
-&trans        &slow_mouse MOVE_LEFT  &slow_mouse MOVE_RIGHT  &fast_mouse MOVE_UP  &fast_mouse MOVE_DOWN  &trans  &trans  &trans
+            &bt BT_SEL 2  &bt BT_CLR      &trans          &mmv MOVE_UP     &none             &none            &none          &mkp MB1        &kp UP          &mkp MB2        &mkp MB3        &trans
+            &bt BT_SEL 1  &trans          &mmv MOVE_LEFT  &mmv MOVE_DOWN   &mmv MOVE_RIGHT   &none            &kp HOME       &kp LEFT        &kp DOWN        &kp RIGHT       &kp PAGE_UP     &trans
+            &bt BT_SEL 0  &none           &none           &none            &none             &none            &kp END        &kp C_VOLUME_DOWN  &kp C_MUTE   &kp C_VOLUME_UP  &kp PAGE_DOWN  &trans
+            &trans        &trans          &none           &none            &none             &none            &trans         &trans
             >;
         };
 
